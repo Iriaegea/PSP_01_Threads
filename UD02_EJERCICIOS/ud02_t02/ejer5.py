@@ -16,7 +16,8 @@ class Factorial(threading.Thread):
         super().__init__()
         self.numero = numero
 
-     def run(self):
+    def run(self):
+
         resultado = 1
         for n in range(1, self.numero + 1):
             resultado *= n
@@ -36,16 +37,21 @@ class Fibonacci(threading.Thread):
     def run(self):
         anterior = 0
         actual = 1
-        resultado = 1
+        resultado = 0
         if self.numero == 0:
             print(f"fib({self.numero}) = 0")
-        if self.numero == 1
+        if self.numero == 1:
             print(f"fib({self.numero}) = 1")
         
-        for n in range(self.numero):
-            anterior += 1
-            actual += 1
-            reultado = resultado + anterior + actual
+        for n in range(self.numero-1):
+            resultado = anterior + actual
+            anterior = actual
+            actual = resultado
+        
+        print(f"fib({self.numero}) = {resultado}")
+
+    
+            
 
 
         
@@ -55,13 +61,13 @@ class Fibonacci(threading.Thread):
 
 if __name__ == "__main__":
 
-calculo1 = Factorial(10)
-caculo2 = Fibonacci(10)
+    calculo1 = Factorial(10)
+    calculo2 = Fibonacci(10)
 
-calculo1.start()
-calculo2.start()
-calculo1.join()
-calculo2.join()
+    calculo1.start()
+    calculo2.start()
+    calculo1.join()
+    calculo2.join()
 
 
 
