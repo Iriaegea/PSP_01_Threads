@@ -10,7 +10,7 @@
 import threading
 
 
-resultado = 1
+
 class Factorial(threading.Thread):
     def __init__(self, numero):
         super().__init__()
