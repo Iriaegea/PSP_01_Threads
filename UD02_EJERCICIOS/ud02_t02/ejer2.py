@@ -16,17 +16,17 @@ import random
 
 
 # usar time.perf_counter()
-inicio = 0
+
 class miHilo(threading.Thread):
     def __init__(self, nombre):
         super().__init__()
         self.nombre = nombre
+        self.milisg = random.randint(0,10000)
 
     def run(self):
         try:
-            milisg = randomz(0, 10_000)
-            print(f"El hilo {self.nombre} va a estar dormido durante {milisg} milisegundos")
-            time.sleep(milisg)
+            print(f"El hilo {self.nombre} va a estar dormido durante {self.milisg} milisegundos")
+            time.sleep(self.milisg / 1000)
         except  Exception:
             print("Error")
 
@@ -38,14 +38,15 @@ class miHilo(threading.Thread):
 
 
 if __name__ == "__main__":
+
     hilo1 = miHilo("hilo1")
     hilo2 = miHilo("hilo2")
     hilo3 = miHilo("hilo3")
 
     print(f"Iniciando subprocesos...")
-    hilo1.run()
-    hilo2.run()
-    hilo3.run()
+    hilo1.start()
+    hilo2.start()
+    hilo3.start()
 
     hilo1.join()
     print(f"Hilo 1 ha terminado")
