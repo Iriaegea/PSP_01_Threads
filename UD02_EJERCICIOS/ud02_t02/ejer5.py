@@ -11,26 +11,16 @@ import threading
 
 
 resultado = 1
-class factorial(threading.Thread):
+class Factorial(threading.Thread):
     def __init__(self, numero):
         super().__init__()
         self.numero = numero
 
-    def run(self):
-        
-        if(numero == 0):
-            print(f"factorial({self.numero}) = 1")
-        else:
-             print(f"factorial({self.numero}) = {self.numero* {factorial()} }")
-    def factorial(self):
-         global resultado
-         arrayNumerosAnteriores = [num for num in range(1, self.numero-1)]
-         arrayResultado= list(map(lambda n: n*self.numero, arrayNumerosAnteriores))
-
-         for pos, n in enumerate(arrayResultado):
-
-            if pos != len(arrayResultado):
-                resultado = resultado * (n*(n+1))
+     def run(self):
+        resultado = 1
+        for n in range(1, self.numero + 1):
+            resultado *= n
+        print(f"factorial({self.numero}) = {resultado}")
             
                  
             
@@ -38,16 +28,45 @@ class factorial(threading.Thread):
        
         
 
-class fibonacci(threading.Thread):
+class Fibonacci(threading.Thread):
     def __init__(self, numero):
             super().__init__()
             self.numero = numero
     
     def run(self):
+        anterior = 0
+        actual = 1
+        resultado = 1
+        if self.numero == 0:
+            print(f"fib({self.numero}) = 0")
+        if self.numero == 1
+            print(f"fib({self.numero}) = 1")
+        
+        for n in range(self.numero):
+            anterior += 1
+            actual += 1
+            reultado = resultado + anterior + actual
+
+
         
 
 
 
 
 if __name__ == "__main__":
+
+calculo1 = Factorial(10)
+caculo2 = Fibonacci(10)
+
+calculo1.start()
+calculo2.start()
+calculo1.join()
+calculo2.join()
+
+
+
+
+
+
+
     
