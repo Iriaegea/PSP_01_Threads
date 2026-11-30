@@ -49,13 +49,6 @@ class Fibonacci(threading.Thread):
         
         print(f"fib({self.numero}) = {resultado}")
 
-    
-            
-
-
-        
-
-
 
 
 if __name__ == "__main__":
