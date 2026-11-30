@@ -8,16 +8,19 @@ import threading
 
 
 class Factorial(threading.Thread):
+    global resultadoFact 
     def __init__(self, numero):
         super().__init__()
         self.numero = numero
 
     def run(self):
+        global resultadoFact
 
         resultado = 1
         for n in range(1, self.numero + 1):
             resultado *= n
-        print(f"factorial({self.numero}) = {resultado}")
+
+        resultadoFact = resultado
             
                  
             
@@ -57,14 +60,20 @@ class Fibonacci(threading.Thread):
 
 if __name__ == "__main__":
 
-    calculo1 = Factorial(10)
-    calculo2 = Fibonacci(10)
+    for n in range(5, 10):
+        calculo = Factorial(n)
+        print(f"Iniciando el proceso...")
+        print(f"Cálculo del factorial de: {n}")
+        calculo.start()
+        print(f"El factorial de: {n} es {resultadoFact} ")
+        calculo.join()
+        print(f"Proceso terminado")
 
-    calculo1.start()
-    calculo2.start()
-    calculo1.join()
-    calculo2.join()
+    
 
+
+
+   
 
 
 
