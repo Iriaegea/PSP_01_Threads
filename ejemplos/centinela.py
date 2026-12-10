@@ -1,5 +1,5 @@
 #ESTE ENTRA
-#SE PONEN TANTOS CENTINELAS COMO CONSUMIDORES
+#SE PONEN TANTOS CENTINELAS COMO CONSUMIDORES (el productor le tiene q poner un centinela a cada consumidor, para que sepan cuando parar pq usan un while true)
 
 import threading
 import time

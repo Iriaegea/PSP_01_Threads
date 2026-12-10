@@ -17,6 +17,7 @@
 
 import threading
 from collections import deque
+import queue
 
 
 CAPACIDAD = 5
@@ -30,9 +31,18 @@ lock_buffer = threading.Lock()
 #productor (ensamblador):
 condicion_lleno = threading.Condition(lock_buffer)
 
-suficientes_productos = len(buffer_compartido == 2)
+suficientes_productos = (len(buffer_compartido) >= 2)
+
+condicion_vacio = len(buffer_compartido) < 2
 
 SENTINEL = False
+
+
+cola_segura = queue.Queue(maxsize=CAPACIDAD)
+
+
+
+
 
 def  productor():
     global suficientes_productos
@@ -53,8 +63,19 @@ def  productor():
 
 def consumidor():
     global suficientes_productos
-    while suficientes_productos:
-        with condi
+    global condicion_vacio
+
+
+    while True:
+        with condicion_vacio:
+            while not buffer_compartido:
+                print(f"Buffer vacío, esperando elementos...")
+                condicion_vacio.wait()
+            elemento = buffer_compartido.popleft()
+            print(f"Consumido: {elemento}. Tamaño: {len(buffer_compartido)}")
+            condicion_lleno.notify()
+
+                
 
 
 
