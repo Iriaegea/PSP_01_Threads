@@ -1,21 +1,24 @@
 import threading
 
 
-int contador = 0
+contador = 0
 
 class MiHilo(threading.Thread):
     def __init__(self, texto):
         super().__init__()
+        self.texto= texto
 
     def run(self):
         global contador
-        print(f"{contador+=1} :{texto}")
+        for _ in range (10):
+            contador +=1
+            print(f"{contador} :{self.texto}")
 
 
 if __name__ == "__main__":
-    global contador
+  
     hilo1 = MiHilo("SI")
-    hilo2 = miHilo("NO")
+    hilo2 = MiHilo("NO")
 
 
     hilo1.start()

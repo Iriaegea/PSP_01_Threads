@@ -8,6 +8,7 @@ import threading
 class MiHilo(threading.Thread):
     def __init__(self, palabra):
         super().__init__()
+        self.palabra = palabra
 
     def run(self):
         for _ in range(30):
