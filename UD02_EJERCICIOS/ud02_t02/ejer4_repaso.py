@@ -5,7 +5,7 @@ class MiHilo(threading.Thread):
 
     def __init__(self, nombre):
         super().__init__()
-            self.nombre = nombre
+        self.nombre = nombre
 
 
     def run(self):
@@ -14,13 +14,14 @@ class MiHilo(threading.Thread):
             print(f"hilo: {self.nombre}, id: {self.ident} numero: {n+1}")
 
 
-if __name__ : "__main__":
+if __name__ == "__main__":
     inicio = time.perf_counter()
     hilos = []
 
 
     for n in range(5):
-        hilo = MiHIlo(f"Hilo{n+1}")
+        hilo = MiHilo(f"Hilo{n+1}")
+        hilos.append(hilo)
     
     for h in hilos:
         h.start()
