@@ -20,17 +20,18 @@ class MiHilo(threading.Thread):
 
 
 if __name__ == "__main__":
-    hilos = ()
+    hilos = []
 
 
 
     for n in range (3):
         hilo = MiHilo(f"hilo{n+1}")
+        hilos.append(hilo)
 
-    for h in range(len(hilos)):
+    for h in hilos:
         h.start()
 
-    for h in range(len(hilos)):
+    for h in hilos:
         h.join()
         
 
