@@ -28,7 +28,7 @@ def desarrollador(nombre):
 if __name__ == "__main__":
     desarrolladores = [threading.Thread(target=desarrollador, args=(n+1,)) for n in range(5)]
     for d in desarrolladores:
-        d.strat()
+        d.start()
     for d in desarrolladores:
         d.join()
 
