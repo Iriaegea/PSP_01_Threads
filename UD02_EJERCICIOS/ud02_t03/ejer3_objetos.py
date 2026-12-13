@@ -42,6 +42,7 @@ class Juez():
 if __name__ == "__main__":
     evento = threading.Event()
     juez = Juez(evento)
+    
     corredores = []
 
     for n in range(5):
@@ -51,6 +52,7 @@ if __name__ == "__main__":
     for c in corredores:
         c.start()
 
+    juez.empezarCarrera
     for c in corredores:
         c.join()
 
