@@ -27,7 +27,7 @@ class Juez():
 
     
 
-    def empezarCarrera():
+    def empezarCarrera(self):
         print(f"Esperando 5 segundos antes de empezar la carrera...")
         time.sleep(5)
         print(f"Empieza la carrera!!!")
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     for c in corredores:
         c.start()
 
-    juez.empezarCarrera
+    juez.empezarCarrera()
     for c in corredores:
         c.join()
 
