@@ -22,7 +22,7 @@ class TareaProgramada():
         super().__init__()
         self.evento = evento
 
-    def run(self):
+    def ejecutar(self):
 
         print(f"Ejecutando tarea programada...")
         self.evento.set()
@@ -36,9 +36,15 @@ class TareaProgramada():
 
 
 if __name__ == "__main__":
-    temp = threading.Timer(10, )
+    
     evento = threading.Event()
 
     tarPrinc = TareaPrincipal(evento)
+    temp = threading.Timer(10, tarPrinc.ejecutar)
     tarProg = TareaProgramada(evento)
 
+
+    tarPrinc.start()
+    temp.start()
+    tarPrinc.join()
+    temp.join()
