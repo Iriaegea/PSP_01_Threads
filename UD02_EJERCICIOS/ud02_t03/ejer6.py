@@ -65,19 +65,21 @@ def hiloPrincipal():
 
     for n in range(3):
         cola_segura.put(SENTINELA)
-    print(f"Cola segura llena")
+   
 
 
 def worker(id):
 
     while True:
-        print(f"Trabajador {id} saca una url. Quedan {cola_segura.qsize()}")
+        
         url = cola_segura.get()
+        print(f"Trabajador {id} saca una url. Quedan {cola_segura.qsize()}")
         if url is SENTINELA:
-            cola_segura.put(SENTINELA)
+            #cola_segura.put(SENTINELA) si ya meto un centinela por cada trabajador no tengo q volver a meterlo
+            cola_segura.task_done()
             break
         
-    cola_segura.task_done()
+        cola_segura.task_done()
 
 if __name__ == "__main__":
 
@@ -88,6 +90,7 @@ if __name__ == "__main__":
     for t in trabajadores:
         t.start()
 
+    hilo_principal.join()
     for t in trabajadores:
         t.join()
 
