@@ -5,9 +5,12 @@ evento = threading.Event()
 
 
 
-def corredor():
-    print("Esperando a que el juez empiece la carrera...")
+def corredor(id):
+    print(f"Corredor {id} esperando a que el juez empiece la carrera...")
     evento.wait()
+    print(f"Corredor {id} Ha empezado a correr")
+    print(f"Corredor {id} ha terminado de correr")
+
 def juez():
     print("Esperando 5 segundos antes de iniciar la carrera: ")
     time.sleep(5)
@@ -21,7 +24,7 @@ def juez():
 
 if __name__ == "__main__":
     
-    corredores = [threading.Thread(target= corredor) for n in range(5)]
+    corredores = [threading.Thread(target= corredor, args=(n,)) for n in range(5)]
 
     for c in corredores:
         c.start()
@@ -31,3 +34,5 @@ if __name__ == "__main__":
 
     for c in corredores:
         c.join()
+
+    print(f"Todos los corredores han terminado...")
