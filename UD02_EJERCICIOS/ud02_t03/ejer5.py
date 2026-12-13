@@ -20,31 +20,31 @@ total_piezas = 10
 condicion = threading.Condition()
 
 def ensamblador():
-    for n in total_piezas:
+    for n in range(total_piezas):
         pieza = f"Pieza {n+1}"
         with condicion:
             while len(buffer) == capacidad_buffer:
                 condicion.wait()
-        buffer.append(pieza)
-        print(f"Se ha añadido la pieza {pieza}")
-        condicion.notify_all()
+            buffer.append(pieza)
+            print(f"Se ha añadido la pieza {pieza}")
+            condicion.notify_all()
 
 
 
 def empaquetador():
     empaquetadas = 0
 
-    while empaquetadas < TOTAL_PIEZAS:
-        with condition:
+    while empaquetadas < total_piezas:
+        with condicion:
             while len(buffer) < 2:
-                condition.wait()
+                condicion.wait()
             
             pieza1 = buffer.pop(0)
             pieza2=buffer.pop(0)
             empaquetadas += 2
             print(f"Empaquetadas: {pieza1} y {pieza2}. Almacén: {buffer}")
 
-            condition.notify_all()
+            condicion.notify_all()
 
 
 if __name__ == "__main__":
