@@ -63,7 +63,8 @@ def hiloPrincipal():
     for n in range(50):
         cola_segura.put(urls[n])
 
-    cola.segura.put(SENTINELA)
+    for n in range(3):
+        cola_segura.put(SENTINELA)
     print(f"Cola segura llena")
 
 
@@ -81,7 +82,7 @@ def worker(id):
 if __name__ == "__main__":
 
     hilo_principal = threading.Thread(target=hiloPrincipal)
-    trabajadores = [threading.Thread(target=worker(n)) for n in range(3)]
+    trabajadores = [threading.Thread(target=worker, args=(n, )) for n in range(3)]
 
     hilo_principal.start()
     for t in trabajadores:
