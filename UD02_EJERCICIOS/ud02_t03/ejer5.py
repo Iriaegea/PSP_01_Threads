@@ -12,36 +12,49 @@
 # junto con condition.wait().
 
 import threading
-import queue
-almacen_temporal = queue.Queue(10)
-SENTINELA = None
+
+buffer = []
+capacidad_buffer = 5
+total_piezas = 10
+
+condicion = threading.Condition()
+
 def ensamblador():
-    for n in range(10):
+    for n in total_piezas:
         pieza = f"Pieza {n+1}"
-        almacen_temporal.put(pieza)
-        print(f"Se ha añadido la pieza {pieza}. Tamaño del almacén: {almacen_temporal.qsize()}")
-    
-    almacen_temporal.put(SENTINELA)
+        with condicion:
+            while len(buffer) == capacidad_buffer:
+                condicion.wait()
+        buffer.append(pieza)
+        print(f"Se ha añadido la pieza {pieza}")
+        condicion.notify_all()
+
+
 
 def empaquetador():
-    while True:
-        pieza = almacen_temporal.get()
+    empaquetadas = 0
 
-        if pieza is SENTINELA:
-            almacen_temporal.put(pieza)
-            break
+    while empaquetadas < TOTAL_PIEZAS:
+        with condition:
+            while len(buffer) < 2:
+                condition.wait()
+            
+            pieza1 = buffer.pop(0)
+            pieza2=buffer.pop(0)
+            empaquetadas += 2
+            print(f"Empaquetadas: {pieza1} y {pieza2}. Almacén: {buffer}")
 
-        print(f"Se ha empaquetado la pieza {pieza}. Tamaño del almacén: {almacen_temporal.qsize()}")
-
-
-
+            condition.notify_all()
 
 
 if __name__ == "__main__":
-    ens= threading.Thread(target=ensamblador)
+    ens = threading.Thread(target=ensamblador)
     emp = threading.Thread(target=empaquetador)
 
     ens.start()
     emp.start()
+
     ens.join()
     emp.join()
+
+
