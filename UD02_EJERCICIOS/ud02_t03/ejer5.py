@@ -11,80 +11,37 @@
 # El consumidor debe verificar su condición de espera con: while len(búfer) < 2: 
 # junto con condition.wait().
 
-
-
-
-
 import threading
-from collections import deque
 import queue
+almacen_temporal = queue.Queue(10)
+SENTINELA = None
+def ensamblador():
+    for n in range(10):
+        pieza = f"Pieza {n+1}"
+        almacen_temporal.put(pieza)
+        print(f"Se ha añadido la pieza {pieza}. Tamaño del almacén: {almacen_temporal.qsize()}")
+    
+    almacen_temporal.put(SENTINELA)
 
-
-CAPACIDAD = 5
-buffer_compartido = deque(maxlen=CAPACIDAD)
-
-lock_buffer = threading.Lock()
-
-
-#consumidor(empaquetador):
-# condicion_dos_piezas = threading.Condition(lock_buffer)
-#productor (ensamblador):
-condicion_lleno = threading.Condition(lock_buffer)
-
-suficientes_productos = (len(buffer_compartido) >= 2)
-
-condicion_vacio = len(buffer_compartido) < 2
-
-SENTINEL = False
-
-
-cola_segura = queue.Queue(maxsize=CAPACIDAD)
-
-
-
-
-
-def  productor():
-    global suficientes_productos
-    for i in range(5):
-        elemento = f"Elemento {i}"
-        with condicion_lleno:
-            while len(buffer_compartido) == CAPACIDAD:
-                print(f"Buffer lleno ({CAPACIDAD}/{CAPACIDAD}). Esperando espacio...")
-                condicion_lleno.wait()
-
-            buffer_compartido.append(elemento)
-            suficientes_productos = len(buffer_compartido >= 2)
-            print(f"Producido : {elemento} Tamaño del buffer: {len(buffer_compartido)}")
-            
-
-            
-
-
-def consumidor():
-    global suficientes_productos
-    global condicion_vacio
-
-
+def empaquetador():
     while True:
-        with condicion_vacio:
-            while not buffer_compartido:
-                print(f"Buffer vacío, esperando elementos...")
-                condicion_vacio.wait()
-            elemento = buffer_compartido.popleft()
-            print(f"Consumido: {elemento}. Tamaño: {len(buffer_compartido)}")
-            condicion_lleno.notify()
+        pieza = almacen_temporal.get()
 
-                
+        if pieza is SENTINELA:
+            almacen_temporal.put(pieza)
+            break
 
-
+        print(f"Se ha empaquetado la pieza {pieza}. Tamaño del almacén: {almacen_temporal.qsize()}")
 
 
 
 
 
 if __name__ == "__main__":
+    ens= threading.Thread(target=ensamblador)
+    emp = threading.Thread(target=empaquetador)
 
-
-
-
+    ens.start()
+    emp.start()
+    ens.join()
+    emp.join()
