@@ -28,7 +28,7 @@ class Persona(threading.Thread):
 
 
     def run(self):
-        cabina.usarCabina(self.persona_id)
+        self.cabina.usarCabina(self.persona_id)
 
 
        
@@ -43,7 +43,7 @@ if __name__ == "__main__":
 
     for n in range(8):
         persona = Persona(n+1, cabina)
-        pesonas.append(persona)
+        personas.append(persona)
     
 
 
