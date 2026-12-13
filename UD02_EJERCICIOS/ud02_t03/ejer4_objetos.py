@@ -4,7 +4,7 @@ import time
 
 class TareaPrincipal(threading.Thread):
     def __init__(self, evento):
-        super()__init__()
+        super().__init__()
         self.evento=evento
 
     def run(self):
@@ -22,7 +22,7 @@ class TareaProgramada():
         super().__init__()
         self.evento = evento
 
-    def ejecutar(self):
+    def ruejecutar(self):
 
         print(f"Ejecutando tarea programada...")
         self.evento.set()
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     evento = threading.Event()
 
     tarPrinc = TareaPrincipal(evento)
-    temp = threading.Timer(10, tarPrinc.ejecutar)
+    temp = threading.Timer(10, tarProg.ejecutar)
     tarProg = TareaProgramada(evento)
 
 
