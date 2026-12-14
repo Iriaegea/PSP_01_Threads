@@ -54,7 +54,8 @@ urls = [
     "https://inicio.puertoluz.example",
 ]
 
-
+lock = threading.Lock()
+totalConsumidos = 0
 
 cola_segura = queue.Queue(50)
 SENTINELA = None
@@ -69,11 +70,18 @@ def hiloPrincipal():
 
 
 def worker(id):
+    global totalConsumidos
 
+    
     while True:
+        #bucle infinito
         
         url = cola_segura.get()
-        print(f"Trabajador {id} saca una url. Quedan {cola_segura.qsize()}")
+        with lock: 
+            print(f"Trabajador {id} saca una url. Quedan {cola_segura.qsize()}")
+            
+            totalConsumidos += 1 
+
         if url is SENTINELA:
             #cola_segura.put(SENTINELA) si ya meto un centinela por cada trabajador no tengo q volver a meterlo
             cola_segura.task_done()
